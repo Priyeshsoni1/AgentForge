@@ -2,8 +2,6 @@
 
 AgentForge is a ReAct agent built with LangGraph and served through FastAPI. It decides which tool to use, runs it, reads the result and continues until it can answer. Answers can stream live, and conversations are stored in PostgreSQL so they can continue later.
 
-**API docs (live):** [agentforge-5c50.onrender.com/docs](https://agentforge-5c50.onrender.com/docs). It runs on free hosting, so the first load can take a minute or two.
-
 **Stack:** Python, FastAPI, LangGraph, PostgreSQL, Redis, OpenRouter, Tavily, LangSmith, Docker, GitHub Actions
 
 ## How it works
