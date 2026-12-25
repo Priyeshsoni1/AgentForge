@@ -13,7 +13,7 @@ def client():
 
 
 def test_agent_run_returns_answer(client, monkeypatch):
-    async def fake_run_agent(message: str) -> dict:
+    async def fake_run_agent(message: str, **kwargs) -> dict:
         return {
             "answer": "The result is 100.",
             "tool_calls": [
@@ -56,7 +56,7 @@ def test_agent_rejects_oversized_message(client):
 
 
 def test_agent_handles_execution_failure(client, monkeypatch):
-    async def fake_run_agent(message: str) -> dict:
+    async def fake_run_agent(message: str, **kwargs) -> dict:
         raise RuntimeError("Agent unavailable.")
 
     monkeypatch.setattr(agent_routes, "run_agent", fake_run_agent)
@@ -67,4 +67,4 @@ def test_agent_handles_execution_failure(client, monkeypatch):
     )
 
     assert response.status_code == 503
-    assert response.json()["detail"] == "Agent unavailable."
+    assert response.json()["detail"] == "Agent execution unavailable."
