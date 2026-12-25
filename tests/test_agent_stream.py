@@ -8,7 +8,7 @@ from agentforge.main import app
 
 
 def test_stream_returns_sse_content_type(monkeypatch):
-    async def fake_stream(message: str):
+    async def fake_stream(message: str, **kwargs):
         yield {
             "event": "status",
             "data": {"message": "Agent execution started."},
